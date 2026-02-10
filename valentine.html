@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="valentine">
+
+<div class="container">
+    <h1>
+    From the very first day we met, you've made my world brighter, 
+    happier, and so much more meaningful. Every laugh we share, 
+    every little moment, and every memory we’ve created together 
+    means more to me than you know. You bring peace to my chaos, 
+    joy to my days, and love into my heart in a way no one else ever could.
+</h1>
+
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <div id="buttons">
+        <button onclick="sayYes()">Yes ❤️</button>
+        <button onclick="sayNo()">No 😢</button>
+    </div>
+
+    <h2 id="response"></h2>
+</div>
+    <audio id="suspenseSong" src="lovesong.mp3.mpeg" loop></audio>
+    <audio id="loveSong" src="song.mp3.mpeg"></audio>
+<script>
+    window.addEventListener("click", () => {
+    const suspense = document.getElementById("suspenseSong");
+    suspense.volume = 0.4;
+    suspense.play();
+}, { once: true });
+function sayYes() {
+    document.getElementById("response").innerHTML =
+        "Thanks!!! ❤️ But i already knew you was mine 🥺❤️ ";
+    document.getElementById("buttons").style.display = "none";
+
+    const suspense = document.getElementById("suspenseSong");
+    const song = document.getElementById("loveSong");
+
+    suspense.pause();
+    suspense.currentTime = 0;
+
+    song.currentTime = 0;
+    song.play();
+
+    setInterval(createHeart, 200);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+function sayNo() {
+    document.getElementById("response").innerHTML =
+        "Wrong answer you have one more try!!! 🥺 Try again...";
+}
+</script>
+
+</body>
+</html>
